@@ -1,33 +1,27 @@
-const button = document.querySelector(".submit-btn")
-const buttons = document.querySelectorAll("button")
+const buttonss = document.querySelectorAll('.button')
+const disple = document.querySelector('.display')
 
-const buttons = document.querySelectorAll('.calc-btn');
-
-let currentExpression = ''; // Текущее выражение
-
-// button в данном случае будет передаваться СОБЫТИЕ НАЖАТИЕ, где можно будет узнать кнопку по которой нажали через target и из которой можно будет доставать её значение
+let currentExpression = '';
 function handleButton(button) {
-    const value = button.target.textContent; // Получаем текст кнопки (например, "5", "+")
-
-    // Обработка разных типов кнопок
-    if (value === '=') {
-      // Вызов функции вычисления
-    } else if (value === 'C') {
-      // Очистка дисплея
+  const value = button.target.textContent;
+  if (value === '='){
+    if (disple.innerHTML.includes('%')) {
+      const prok = disple.innerHTML.split('%')
+      currentExpression = eval(prok[0] * prok[1 / 100])
+      disple.innerHTML = currentExpression
+    } else if (currentExpression === '0+0') {
+      currentExpression = ''
+      disple.innerHTML = 'Запрещено'
     } else {
-      // Добавляем значение к текущему выражению
-      // Изменение HTML элемента на экране на текущее значение
+      let resul = eval(disple.innerHTML.replaceAll("×", "*").replaceAll("÷", "/").replaceAll("−", "-"))
+      console.log(resul)
+      disple.innerHTML = resul
+      currentExpression = resul
     }
-  };
+  } else if (value === "%") {
+    currentExpression = eval(disple.innerHTML) + "%"
+    disple.innerHTML = currentExpression
+  } else if (value === 'AC') {
+    console.log("Очистка выполнена")
+  }
 }
-
-// Для каждой кнопки добавляем обработчик клика
-buttons.forEach(button => {
-  button.addEventListener('click', handleButton);
-
-const nameInput = document.querySelector("#name-input")
-const nameOutput = document.querySelector("#name-output")
-
-nameInput.addEventListener("input", () => {
-    nameOutput.textContent = nameInput.value || "Гость"
-})
